@@ -1,57 +1,90 @@
-# Zabbix Support Alerts
+<div align="center">
+  <img src="assets/nettix-wordmark.svg" alt="Nettix" width="190">
+  <h1>Zabbix Support Alerts</h1>
+  <p><strong>See Zabbix incidents and coordinate first response right from your browser.</strong></p>
+  <p>Lightweight companion extension for Chrome and Firefox · Spanish interface · No extra backend</p>
+  <p>
+    <a href="downloads/zabbix-support-chrome-v0.2.0.zip"><strong>Download for Chrome</strong></a>
+    &nbsp;·&nbsp;
+    <a href="downloads/zabbix-support-firefox-v0.2.0.zip"><strong>Download for Firefox</strong></a>
+  </p>
+  <p><a href="README.es.md">Leer en español</a></p>
+  <img src="docs/screenshots/popup-demo.png" width="350" alt="Zabbix Support Alerts popup showing sample incidents, severity, case ownership, and team notes">
+  <p><sub>Popup captured in Chromium. All incidents, hosts, and operator names shown are fictional demo data.</sub></p>
+</div>
 
-Extensión de navegador para que un equipo de soporte vea y atienda problemas de una instancia Zabbix desde Chrome o Firefox.
+## Why this extension?
 
-## Alcance del MVP
+Keep the active incident queue visible without leaving your current tab or waiting for an email. Zabbix Support Alerts brings the most urgent problems into a compact browser popup and gives operators a shared place to acknowledge an incident and leave a short update.
 
-- Una instancia Zabbix configurada por instalación de la extensión.
-- Inicio de sesión individual en Zabbix.
-- Indicador por color, lista de problemas activos y notificaciones de escritorio.
-- Lista compacta con iconos de categoría (disco, espacio, RAM, red, CPU, base de datos, servicio u host), priorizando severidad alta.
-- Tooltip del icono del navegador con el conteo y el resumen de las tres alertas de mayor severidad.
-- Aviso sonoro opcional de tono bajo único, con resonancia breve y sintética, inspirado en la señal de cinturón de una cabina. El sonido puede variar entre aeronaves. Las alertas críticas resaltan en rojo en la lista y en el contador del icono.
-- Acción **Tomar caso**, registrada como reconocimiento de Zabbix.
-- Comentarios breves visibles para todos los operadores, guardados en las actualizaciones del evento de Zabbix.
-- Enlace al problema en la interfaz de Zabbix.
+## What it can do
 
-Los comentarios usan `event.acknowledge` con la acción de agregar mensaje. Tomar un caso agrega el reconocimiento de Zabbix; la identidad del operador queda registrada en el historial del evento. Los comentarios escritos quedan registrados con usuario, hora y texto. No hay servidor adicional ni base de datos propia.
+- **Triage at a glance:** severity colors, resource-category icons, age, host, and case status in a compact list.
+- **Find the important alerts:** critical-count badge, severity summary on the browser icon, and a popup search for hosts or problem text.
+- **Coordinate in context:** take a case by acknowledging it in Zabbix; add short comments that other operators can see on the event.
+- **Go to the source:** open the matching problem directly in the Zabbix interface.
+- **Choose how alerts reach you:** optional gentle sound and browser notifications; turn the sound on or off from the popup.
+- **Stay current:** refresh on demand and poll Zabbix every 30 seconds while the browser is open.
+- **Keep the setup simple:** connect one Zabbix instance per browser profile. The extension talks directly to Zabbix; it has no separate service or database.
 
-La extensión usa el estado de reconocimiento de Zabbix como marca de “tomado”. Si otro operador ya reconoció el problema desde Zabbix, aparecerá como atendido; el MVP no crea un campo de asignación independiente ni ofrece “liberar caso”.
+Comments are saved as Zabbix event acknowledgements, so the operator, time, and message stay with the event. The extension does not create a separate chat or assignment database.
 
-## Requisitos y límites conocidos
+## Install and connect
 
-- La cuenta de cada operador necesita permiso para consultar problemas y actualizar eventos.
-- El inicio de sesión admite usuario y contraseña. Si la organización requiere MFA, el operador debe confirmar con el administrador qué método de acceso permite la instancia para esta extensión.
-- La extensión guarda el token de sesión en el almacenamiento local del navegador para mantener la sesión; no guarda la contraseña. Cerrar sesión llama a `user.logout` y elimina el token local.
-- La extensión solo puede avisar mientras el navegador está abierto. No sustituye un canal de guardia que deba funcionar con el navegador cerrado.
-- La actualización consulta problemas cada 30 segundos; las relaciones de host y los nombres de operadores ya consultados se guardan localmente para evitar repetir esas búsquedas en cada sondeo. La extensión solo sintetiza audio cuando la campanita está activada y aparece una alerta nueva.
-- Zabbix devuelve el conjunto completo de problemas recientes; con volúmenes excepcionalmente altos puede aumentar el uso de memoria y ralentizar búsquedas. El popup dibuja 50 filas por tanda, pero aún procesa la lista completa para filtrar y ordenar.
-- La instancia debe usar HTTPS; solo se admite HTTP en `localhost` para pruebas.
-- El token de sesión se guarda en el almacenamiento local del navegador, que no es un almacén cifrado. Usa una cuenta individual y cierra sesión al dejar de usar el navegador compartido.
-- Si el rol de Zabbix no permite consultar el directorio de usuarios, los comentarios siguen visibles, pero algunos autores se muestran con su ID de usuario.
-- Zabbix limita las notas a los tipos de eventos que admite `event.acknowledge` (problemas de trigger). No es un chat independiente ni permite editar o borrar mensajes.
-- Los permisos de red se solicitan para el origen que el operador configure.
+### Chrome
 
-## Empaquetado
+1. [Download the Chrome package](downloads/zabbix-support-chrome-v0.2.0.zip) and extract it.
+2. Open `chrome://extensions`, turn on **Developer mode**, and choose **Load unpacked**.
+3. Select the extracted package folder.
+4. Open the extension, enter your Zabbix URL and your individual username and password, then allow access to that Zabbix origin.
 
-El repositorio contiene dos manifiestos, con la misma interfaz y lógica compartida:
+See Google's guide to [loading an unpacked extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
 
-- `manifest.chrome.json` para Chrome (Manifest V3, service worker).
-- `manifest.firefox.json` para Firefox (Manifest V3, background script).
+### Firefox
 
-Ejecuta `node scripts/package.mjs` (requiere Node.js y `zip`) para preparar `dist/chrome`, `dist/firefox` y sus archivos ZIP. Carga la carpeta correspondiente desde la página de extensiones del navegador en modo de desarrollo. Para compartir la extensión con un equipo, sube cada ZIP a Chrome Web Store y Firefox Add-ons, de forma privada/no listada si corresponde.
+1. [Download the Firefox package](downloads/zabbix-support-firefox-v0.2.0.zip) and extract it.
+2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json` from the extracted folder.
+3. Open the extension and connect your individual Zabbix account.
 
-## Descargas
+This is a temporary developer installation and Firefox removes it when the browser restarts. Regular Firefox releases require Mozilla-signed add-ons; this repository's package has not been submitted for signing or published on AMO. See Mozilla's [temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) and [signing overview](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
 
-Paquetes de la versión 0.2.0:
+### Requirements
 
-- [Chrome](downloads/zabbix-support-chrome-v0.2.0.zip)
-- [Firefox](downloads/zabbix-support-firefox-v0.2.0.zip)
+- A Zabbix account allowed to view problems and acknowledge events.
+- An HTTPS Zabbix URL. HTTP is accepted only for localhost testing.
+- MFA-enabled Zabbix groups may not allow this extension's username-and-password API login. Check the permitted access method with your Zabbix administrator.
 
-## Estructura
+## Security and privacy
 
-- `background.js`: conexión API, autenticación, consulta periódica, avisos, tooltip del icono, sonido opcional, toma de casos y comentarios.
-- `popup.html` / `popup.js`: bandeja de alertas y acciones de soporte.
-- `options.html` / `options.js`: configuración de la URL y acceso individual.
-- `offscreen.html` / `offscreen.js`: sonido breve en Chrome sin mantener una página visible.
-- `styles.css`: estilos compartidos.
+- The password is sent to Zabbix for sign-in and is not saved by the extension.
+- The Zabbix session token is stored in the browser's local extension storage so the session can continue. Browser local storage is **not encrypted**; protect the browser profile and sign out on shared computers.
+- Use a separate Zabbix account for each operator. Do not share credentials.
+- The extension requests access only to the Zabbix origin configured by the operator and communicates directly with that instance.
+- Problems and comments remain in Zabbix. No Nettix-hosted backend receives them.
+
+## Scope and current limitations
+
+- One Zabbix instance per browser profile; the browser must remain open to poll for alerts.
+- Taking a case uses Zabbix's acknowledgement state. It is not an independent assignment system and does not provide a “release case” action.
+- Comments use `event.acknowledge` and are available for Zabbix trigger problems. They are not a general-purpose team chat and cannot be edited or deleted here.
+- The popup renders up to 50 rows at a time. Zabbix results are still processed as a full list, so unusually large problem sets can increase memory use and slow filtering.
+- If the Zabbix role cannot read user records, comments remain visible but some author names may appear as user IDs.
+
+## Build locally
+
+The same UI and logic are packaged with separate browser manifests:
+
+- Chrome: Manifest V3 service worker (`manifest.chrome.json`).
+- Firefox: Manifest V3 background script (`manifest.firefox.json`).
+
+With Node.js and `zip` installed, run:
+
+```sh
+node scripts/package.mjs
+```
+
+This creates unpacked builds in `dist/chrome` and `dist/firefox`, plus browser-specific ZIP files. The published downloads are in [`downloads/`](downloads/).
+
+## Project
+
+Built by [Nettix](https://www.nettix.com.pe/) for support teams working with Zabbix. Suggestions and bug reports are welcome in [GitHub Issues](https://github.com/nettixperu/Zabbix-checker/issues).
