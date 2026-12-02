@@ -14,7 +14,7 @@ async function packageBrowser(browser, manifestFile) {
   await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
   for (const entry of await readdir(root, { withFileTypes: true })) {
-    if (["dist", "scripts"].includes(entry.name) || entry.name.startsWith("manifest.")) continue;
+    if ([".git", ".gitignore", "dist", "downloads", "scripts"].includes(entry.name) || entry.name.startsWith("manifest.")) continue;
     await cp(join(root, entry.name), join(target, entry.name), { recursive: true });
   }
   const manifest = await readFile(join(root, manifestFile), "utf8");

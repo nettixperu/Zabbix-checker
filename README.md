@@ -41,6 +41,13 @@ El repositorio contiene dos manifiestos, con la misma interfaz y lógica compart
 
 Ejecuta `node scripts/package.mjs` (requiere Node.js y `zip`) para preparar `dist/chrome`, `dist/firefox` y sus archivos ZIP. Carga la carpeta correspondiente desde la página de extensiones del navegador en modo de desarrollo. Para compartir la extensión con un equipo, sube cada ZIP a Chrome Web Store y Firefox Add-ons, de forma privada/no listada si corresponde.
 
+## Descargas
+
+Paquetes de la versión 0.2.0:
+
+- [Chrome](downloads/zabbix-support-chrome-v0.2.0.zip)
+- [Firefox](downloads/zabbix-support-firefox-v0.2.0.zip)
+
 ## Estructura
 
 - `background.js`: conexión API, autenticación, consulta periódica, avisos, tooltip del icono, sonido opcional, toma de casos y comentarios.
