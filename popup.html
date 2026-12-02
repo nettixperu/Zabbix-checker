@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zabbix Support Alerts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header class="topbar">
+    <div><div class="eyebrow">SOPORTE</div><h1>Incidentes</h1></div>
+    <div class="toolbar-actions">
+      <button id="bell-toggle" class="icon-button bell-button" title="Campanita desactivada" aria-label="Activar campanita" aria-pressed="false">🔕</button>
+      <button id="refresh" class="icon-button" title="Actualizar" aria-label="Actualizar">↻</button>
+      <img class="brand-logo popup-logo" src="assets/nettix-wordmark.svg" alt="Nettix" width="64" height="18">
+    </div>
+  </header>
+  <div id="status" class="status" role="status"></div>
+  <section id="signed-out" class="empty-state hidden">
+    <p>Conecta tu cuenta de Zabbix para ver las alertas del equipo.</p>
+    <button id="open-options" class="primary">Configurar acceso</button>
+  </section>
+  <main id="content" class="hidden">
+    <div class="summary-row"><span id="summary-count">0 activas</span><span id="critical-count" class="critical-count hidden"></span><span id="updated-at" class="muted"></span></div>
+    <label class="search-label"><span class="sr-only">Buscar incidente</span><input id="search" type="search" placeholder="Buscar host o problema"></label>
+    <div id="problem-list" class="problem-list"></div>
+    <button id="show-more" class="show-more hidden" type="button"></button>
+    <div id="no-problems" class="empty-state hidden">Todo tranquilo. No hay problemas activos.</div>
+    <footer class="footer"><span id="operator"></span><button id="settings" class="text-button">Ajustes</button><button id="logout" class="text-button">Salir</button></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Zabbix Support Alerts",
+  "version": "0.2.0",
+  "description": "Alertas y coordinación de soporte para una instancia Zabbix.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "scripts": ["background.js"] },
+  "action": {
+    "default_title": "Zabbix Support Alerts",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" },
+    "default_popup": "popup.html"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_specific_settings": {
+    "gecko": { "id": "zabbix-support-alerts@example.invalid", "strict_min_version": "128.0" }
+  },
+  "icons": { "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+}
