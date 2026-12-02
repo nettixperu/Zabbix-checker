@@ -1,15 +1,22 @@
 const runtime = globalThis.browser?.runtime || globalThis.chrome.runtime;
+const usesPromiseApi = Boolean(globalThis.browser?.runtime);
 const $ = (selector) => document.querySelector(selector);
 let state = null;
 let visibleLimit = 50;
 
-function send(type, payload = {}) {
-  return new Promise((resolve, reject) => runtime.sendMessage({ type, payload }, (response) => {
-    const error = globalThis.chrome?.runtime?.lastError;
-    if (error) return reject(new Error(error.message));
-    if (!response?.ok) return reject(new Error(response?.error || "No se pudo completar la acción."));
-    resolve(response.result);
-  }));
+async function send(type, payload = {}) {
+  let response;
+  if (usesPromiseApi) {
+    response = await runtime.sendMessage({ type, payload });
+  } else {
+    response = await new Promise((resolve, reject) => runtime.sendMessage({ type, payload }, (value) => {
+      const error = globalThis.chrome.runtime.lastError;
+      if (error) return reject(new Error(error.message));
+      resolve(value);
+    }));
+  }
+  if (!response?.ok) throw new Error(response?.error || "No se pudo completar la acción.");
+  return response.result;
 }
 
 function showStatus(message, isError = false) {

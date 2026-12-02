@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zabbix Support Alerts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Alertas y coordinación de soporte para una instancia Zabbix.",
   "permissions": ["storage", "alarms", "notifications", "offscreen"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],

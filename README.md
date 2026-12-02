@@ -3,10 +3,11 @@
   <h1>Zabbix Support Alerts</h1>
   <p><strong>See Zabbix incidents and coordinate first response right from your browser.</strong></p>
   <p>Lightweight companion extension for Chrome and Firefox · Spanish interface · No extra backend</p>
+  <p><sub>v0.2.1 · Firefox API compatibility fix</sub></p>
   <p>
-    <a href="downloads/zabbix-support-chrome-v0.2.0.zip"><strong>Download for Chrome</strong></a>
+    <a href="downloads/zabbix-support-chrome-v0.2.1.zip"><strong>Download for Chrome</strong></a>
     &nbsp;·&nbsp;
-    <a href="downloads/zabbix-support-firefox-v0.2.0.zip"><strong>Download for Firefox</strong></a>
+    <a href="downloads/zabbix-support-firefox-v0.2.1.zip"><strong>Download for Firefox</strong></a>
   </p>
   <p><a href="README.es.md">Leer en español</a></p>
   <img src="docs/screenshots/popup-demo.png" width="350" alt="Zabbix Support Alerts popup showing sample incidents, severity, case ownership, and team notes">
@@ -33,7 +34,7 @@ Comments are saved as Zabbix event acknowledgements, so the operator, time, and 
 
 ### Chrome
 
-1. [Download the Chrome package](downloads/zabbix-support-chrome-v0.2.0.zip) and extract it.
+1. [Download the Chrome package](downloads/zabbix-support-chrome-v0.2.1.zip) and extract it.
 2. Open `chrome://extensions`, turn on **Developer mode**, and choose **Load unpacked**.
 3. Select the extracted package folder.
 4. Open the extension, enter your Zabbix URL and your individual username and password, then allow access to that Zabbix origin.
@@ -42,7 +43,7 @@ See Google's guide to [loading an unpacked extension](https://developer.chrome.c
 
 ### Firefox
 
-1. [Download the Firefox package](downloads/zabbix-support-firefox-v0.2.0.zip) and extract it.
+1. [Download the Firefox package](downloads/zabbix-support-firefox-v0.2.1.zip) and extract it.
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json` from the extracted folder.
 3. Open the extension and connect your individual Zabbix account.
 

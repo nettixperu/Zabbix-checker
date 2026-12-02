@@ -3,10 +3,11 @@
   <h1>Zabbix Support Alerts</h1>
   <p><strong>Consulta las incidencias de Zabbix y coordina la primera respuesta desde el navegador.</strong></p>
   <p>Extensión ligera para Chrome y Firefox · Interfaz en español · Sin backend adicional</p>
+  <p><sub>v0.2.1 · Corrección de compatibilidad con Firefox</sub></p>
   <p>
-    <a href="downloads/zabbix-support-chrome-v0.2.0.zip"><strong>Descargar para Chrome</strong></a>
+    <a href="downloads/zabbix-support-chrome-v0.2.1.zip"><strong>Descargar para Chrome</strong></a>
     &nbsp;·&nbsp;
-    <a href="downloads/zabbix-support-firefox-v0.2.0.zip"><strong>Descargar para Firefox</strong></a>
+    <a href="downloads/zabbix-support-firefox-v0.2.1.zip"><strong>Descargar para Firefox</strong></a>
   </p>
   <p><a href="README.md">Read in English</a></p>
   <img src="docs/screenshots/popup-demo.png" width="350" alt="Popup de Zabbix Support Alerts con incidencias de ejemplo, severidad, operador asignado y comentarios">
@@ -33,7 +34,7 @@ Los comentarios se guardan como reconocimientos del evento en Zabbix, junto con 
 
 ### Chrome
 
-1. [Descarga el paquete de Chrome](downloads/zabbix-support-chrome-v0.2.0.zip) y descomprímelo.
+1. [Descarga el paquete de Chrome](downloads/zabbix-support-chrome-v0.2.1.zip) y descomprímelo.
 2. Abre `chrome://extensions`, activa **Modo de desarrollador** y pulsa **Cargar descomprimida**.
 3. Selecciona la carpeta extraída.
 4. Abre la extensión, ingresa la URL de Zabbix y tu usuario y contraseña individuales; permite el acceso a ese origen.
@@ -42,7 +43,7 @@ Consulta la guía de Google para [cargar una extensión descomprimida](https://d
 
 ### Firefox
 
-1. [Descarga el paquete de Firefox](downloads/zabbix-support-firefox-v0.2.0.zip) y descomprímelo.
+1. [Descarga el paquete de Firefox](downloads/zabbix-support-firefox-v0.2.1.zip) y descomprímelo.
 2. Abre `about:debugging#/runtime/this-firefox`, pulsa **Cargar complemento temporal** y selecciona el `manifest.json` de la carpeta extraída.
 3. Abre la extensión e inicia sesión con tu cuenta individual de Zabbix.
 

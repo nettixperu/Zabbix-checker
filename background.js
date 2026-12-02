@@ -1,18 +1,28 @@
 const API_ALARM = "zabbix-poll";
 const POLL_MINUTES = 0.5;
 
-const api = globalThis.browser?.runtime ? globalThis.browser : globalThis.chrome;
+const usesPromiseApi = Boolean(globalThis.browser?.runtime);
+const api = usesPromiseApi ? globalThis.browser : globalThis.chrome;
+
+function callApi(receiver, method, args) {
+  if (usesPromiseApi) return receiver[method](...args);
+  return new Promise((resolve, reject) => receiver[method](...args, (result) => {
+    const error = globalThis.chrome.runtime.lastError;
+    if (error) return reject(new Error(error.message));
+    resolve(result);
+  }));
+}
 
 function storageGet(keys) {
-  return new Promise((resolve) => api.storage.local.get(keys, resolve));
+  return callApi(api.storage.local, "get", [keys]);
 }
 
 function storageSet(values) {
-  return new Promise((resolve) => api.storage.local.set(values, resolve));
+  return callApi(api.storage.local, "set", [values]);
 }
 
 function storageRemove(keys) {
-  return new Promise((resolve) => api.storage.local.remove(keys, resolve));
+  return callApi(api.storage.local, "remove", [keys]);
 }
 
 function alarmCreate(name, info) {
@@ -20,7 +30,7 @@ function alarmCreate(name, info) {
 }
 
 function notify(id, options) {
-  return new Promise((resolve) => api.notifications.create(id, options, resolve));
+  return callApi(api.notifications, "create", [id, options]);
 }
 
 function normalizeBaseUrl(value) {
@@ -141,8 +151,8 @@ async function setBadge(problems) {
   const critical = problems.filter((problem) => Number(problem.severity) >= 4);
   const color = count === 0 ? "#27864a" : critical.length ? "#e12636" : "#e08a00";
   const badgeText = critical.length ? `${Math.min(critical.length, 9)}${critical.length > 9 ? "+" : "!"}` : count ? String(Math.min(count, 99)) : "";
-  await new Promise((resolve) => api.action.setBadgeBackgroundColor({ color }, resolve));
-  await new Promise((resolve) => api.action.setBadgeText({ text: badgeText }, resolve));
+  await callApi(api.action, "setBadgeBackgroundColor", [{ color }]);
+  await callApi(api.action, "setBadgeText", [{ text: badgeText }]);
   const sorted = [...problems].sort((a, b) => Number(b.severity) - Number(a.severity) || Number(b.clock) - Number(a.clock));
   const preview = sorted.slice(0, 3).map((problem, index) => {
     const host = problem.hosts?.[0]?.name;
@@ -153,7 +163,7 @@ async function setBadge(problems) {
   const title = count
     ? `${count} activas${critical.length ? ` · ${critical.length} críticas` : ""}\n${preview}`.slice(0, 950)
     : "Zabbix Support Alerts · Sin problemas activos";
-  await new Promise((resolve) => api.action.setTitle({ title }, resolve));
+  await callApi(api.action, "setTitle", [{ title }]);
 }
 
 async function playBell() {
@@ -177,12 +187,8 @@ async function playBell() {
         // A document may have been opened by another alert at the same time.
       }
     }
-    await new Promise((resolve, reject) => api.runtime.sendMessage({ target: "offscreen", type: "PLAY_BELL" }, (response) => {
-      const error = globalThis.chrome?.runtime?.lastError;
-      if (error) return reject(new Error(error.message));
-      if (!response?.ok) return reject(new Error("No se pudo iniciar la campanita."));
-      resolve();
-    }));
+    const response = await callApi(api.runtime, "sendMessage", [{ target: "offscreen", type: "PLAY_BELL" }]);
+    if (!response?.ok) throw new Error("No se pudo iniciar la campanita.");
     return;
   }
 
@@ -329,7 +335,7 @@ async function claimCase({ eventid }) {
 async function openProblem({ eventid }) {
   const { baseUrl } = await storageGet(["baseUrl"]);
   const url = `${baseUrl}/zabbix.php?action=problem.view&filter_set=1&filter_show=1&filter_eventids%5B%5D=${encodeURIComponent(eventid)}`;
-  return new Promise((resolve) => api.tabs.create({ url }, resolve));
+  return callApi(api.tabs, "create", [{ url }]);
 }
 
 api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
